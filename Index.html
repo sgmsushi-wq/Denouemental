@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>codetoroad — Discord Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#080A0F;
+  --surface:#0F1117;
+  --card:#141720;
+  --card2:#191D27;
+  --border:#222636;
+  --border2:#2A3045;
+  --text:#EDF0F7;
+  --muted:#606880;
+  --muted2:#8892AA;
+  --accent:#5865F2;
+  --accent2:#4752C4;
+  --green:#2ECC71;
+  --yellow:#F5A623;
+  --red:#ED4245;
+  --spotify:#1DB954;
+  --r:14px;
+}
+
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Outfit',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  font-size:15px;
+}
+
+/* BACKGROUND TEXTURE */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(88,101,242,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 110%, rgba(88,101,242,.07) 0%, transparent 55%);
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%235865f2' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(8,10,15,.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  height:58px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;
+}
+.nav-brand{
+  display:flex;align-items:center;gap:10px;
+  font-weight:700;font-size:16px;letter-spacing:.02em;
+}
+.nav-brand svg{width:26px;height:26px;flex-shrink:0}
+.nav-right{display:flex;align-items:center;gap:14px}
+.live-badge{
+  display:none;align-items:center;gap:6px;
+  background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.3);
+  border-radius:99px;padding:4px 12px;
+  font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--green);
+}
+.live-badge.show{display:flex}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 1.5s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.last-update{font-size:11px;color:var(--muted);font-family:'Fira Code',monospace}
+
+/* WRAPPER */
+.wrap{
+  position:relative;z-index:1;
+  max-width:1120px;margin:0 auto;
+  padding:40px 40px 100px;
+}
+@media(max-width:768px){.wrap{padding:24px 16px 80px}}
+
+/* LOADING */
+#loading{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:60vh;gap:20px;color:var(--muted);
+  font-size:14px;letter-spacing:.06em;
+}
+.spin{
+  width:32px;height:32px;border-radius:50%;
+  border:2px solid var(--border2);border-top-color:var(--accent);
+  animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+#errbox{
+  display:none;background:rgba(237,66,69,.07);
+  border:1px solid rgba(237,66,69,.2);border-radius:var(--r);
+  padding:16px 20px;font-size:13px;color:#f09092;margin-bottom:24px;
+}
+
+/* PROFILE HERO */
+.hero{margin-bottom:28px}
+.banner{
+  height:200px;border-radius:var(--r) var(--r) 0 0;
+  background:linear-gradient(135deg,#3340b8 0%,#1a2060 45%,#080A0F 100%);
+  position:relative;overflow:hidden;
+}
+.banner-stripes{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    -55deg,transparent,transparent 30px,
+    rgba(255,255,255,.02) 30px,rgba(255,255,255,.02) 31px
+  );
+}
+.profile-body{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-top:none;
+  border-radius:0 0 var(--r) var(--r);
+  padding:0 32px 32px;
+  position:relative;
+}
+
+/* AVATAR */
+.avatar-ring{
+  position:absolute;top:-56px;left:32px;
+  width:108px;height:108px;border-radius:50%;
+  background:var(--card);
+  padding:5px;
+  border:3px solid var(--border2);
+}
+.avatar-inner{
+  width:100%;height:100%;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:38px;font-weight:900;color:#fff;overflow:hidden;
+  position:relative;
+}
+.avatar-inner img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.sdot{
+  position:absolute;bottom:6px;right:6px;
+  width:20px;height:20px;border-radius:50%;
+  border:4px solid var(--card);background:#5c6470;
+}
+.sdot.online{background:var(--green)}
+.sdot.idle{background:var(--yellow)}
+.sdot.dnd{background:var(--red)}
+
+.profile-top{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  padding-top:68px;margin-bottom:16px;flex-wrap:wrap;gap:12px;
+}
+.uname{font-size:28px;font-weight:800;line-height:1;margin-bottom:6px}
+.utag{font-size:13px;color:var(--muted2);font-family:'Fira Code',monospace}
+.utag em{color:var(--accent);font-style:normal}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{
+  display:flex;align-items:center;gap:6px;
+  border-radius:8px;padding:5px 12px;
+  font-size:12px;font-weight:600;letter-spacing:.04em;
+  border:1px solid var(--border2);background:var(--card2);color:var(--muted2);
+}
+.chip svg{width:13px;height:13px;flex-shrink:0}
+.chip.g{border-color:rgba(46,204,113,.4);color:var(--green);background:rgba(46,204,113,.08)}
+.chip.y{border-color:rgba(245,166,35,.4);color:var(--yellow);background:rgba(245,166,35,.08)}
+.chip.r{border-color:rgba(237,66,69,.4);color:var(--red);background:rgba(237,66,69,.08)}
+.chip.a{border-color:rgba(88,101,242,.4);color:#8b96f5;background:rgba(88,101,242,.08)}
+.chip.sp{border-color:rgba(29,185,84,.4);color:var(--spotify);background:rgba(29,185,84,.08)}
+
+.custom-status-row{
+  display:none;align-items:center;gap:8px;
+  margin-bottom:12px;font-size:13px;color:var(--muted2);
+}
+.bio-line{
+  font-size:13px;color:var(--muted2);line-height:1.7;
+  border-left:2px solid var(--accent);padding-left:14px;margin-bottom:20px;
+}
+
+/* UID copy row */
+.uid-row{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:8px;padding:7px 14px;font-family:'Fira Code',monospace;
+  font-size:12px;color:var(--muted);cursor:pointer;
+  transition:border-color .2s,color .2s;user-select:all;
+}
+.uid-row:hover{border-color:var(--accent);color:var(--text)}
+.uid-row svg{width:13px;height:13px;flex-shrink:0}
+
+/* SECTION */
+.sec-title{
+  font-size:11px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);
+  margin:36px 0 16px;display:flex;align-items:center;gap:8px;
+}
+.sec-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:900px){.stats-row{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.stats-row{grid-template-columns:repeat(2,1fr)}}
+
+.scard{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:20px 18px;
+  transition:transform .2s,border-color .2s;cursor:default;
+  display:flex;flex-direction:column;gap:4px;
+}
+.scard:hover{transform:translateY(-3px);border-color:var(--border2)}
+.scard-icon{
+  width:34px;height:34px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:10px;flex-shrink:0;
+}
+.scard-icon svg{width:18px;height:18px}
+.scard-icon.blue{background:rgba(88,101,242,.15)} .scard-icon.blue svg{color:var(--accent)}
+.scard-icon.green{background:rgba(46,204,113,.12)} .scard-icon.green svg{color:var(--green)}
+.scard-icon.yellow{background:rgba(245,166,35,.12)} .scard-icon.yellow svg{color:var(--yellow)}
+.scard-icon.red{background:rgba(237,66,69,.12)} .scard-icon.red svg{color:var(--red)}
+.scard-icon.purple{background:rgba(155,89,182,.15)} .scard-icon.purple svg{color:#b07ef8}
+.scard-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.scard-value{font-size:24px;font-weight:800;line-height:1.1;color:var(--text)}
+.scard-value.acc{color:var(--accent)}
+.scard-value.grn{color:var(--green)}
+.scard-value.yel{color:var(--yellow)}
+.scard-value.red{color:var(--red)}
+.scard-sub{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* TWO COLUMN */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.two-col{grid-template-columns:1fr}}
+
+/* INFO CARD */
+.icard{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:22px;
+}
+.icard-title{
+  font-size:10px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:16px;
+  display:flex;align-items:center;gap:8px;
+}
+.icard-title svg{width:14px;height:14px;color:var(--accent)}
+.irow{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 0;border-bottom:1px solid var(--border);
+  gap:12px;
+}
+.irow:last-child{border-bottom:none}
+.irow-key{
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;color:var(--muted2);flex-shrink:0;
+}
+.irow-key svg{width:13px;height:13px;flex-shrink:0;color:var(--muted)}
+.irow-val{font-size:12px;font-weight:600;color:var(--text);text-align:right;word-break:break-word;max-width:55%}
+.irow-val.g{color:var(--green)} .irow-val.y{color:var(--yellow)}
+.irow-val.r{color:var(--red)} .irow-val.a{color:var(--accent)}
+.irow-val.mono{font-family:'Fira Code',monospace;font-size:11px}
+
+/* ACTIVITY */
+.act-item{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:18px 22px;
+  display:flex;align-items:center;gap:18px;
+  margin-bottom:10px;transition:border-color .2s;
+}
+.act-item:hover{border-color:var(--border2)}
+.act-thumb{
+  width:58px;height:58px;border-radius:10px;
+  background:var(--card2);display:flex;
+  align-items:center;justify-content:center;
+  font-size:24px;flex-shrink:0;overflow:hidden;
+}
+.act-thumb img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.act-info{flex:1;min-width:0}
+.act-name{font-size:15px;font-weight:700;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act-detail{font-size:12px;color:var(--muted2);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act-time{
+  font-family:'Fira Code',monospace;font-size:11px;
+  color:var(--muted);white-space:nowrap;padding-left:12px;flex-shrink:0;
+}
+.no-act{font-size:13px;color:var(--muted);padding:16px 0}
+
+/* SPOTIFY */
+.sp-card{
+  display:none;background:var(--card);
+  border:1px solid rgba(29,185,84,.3);
+  border-radius:var(--r);padding:20px 22px;
+  align-items:center;gap:20px;margin-bottom:10px;
+}
+.sp-card.on{display:flex}
+.sp-art{width:64px;height:64px;border-radius:8px;object-fit:cover;flex-shrink:0;background:var(--card2)}
+.sp-label{
+  font-size:10px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--spotify);margin-bottom:5px;
+  display:flex;align-items:center;gap:6px;
+}
+.sp-label svg{width:14px;height:14px}
+.sp-track{font-size:16px;font-weight:700;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-artist{font-size:12px;color:var(--muted2)}
+.sp-bar-bg{height:3px;background:var(--border2);border-radius:99px;overflow:hidden;margin-top:12px}
+.sp-bar-fill{height:100%;background:var(--spotify);border-radius:99px;transition:width 1s linear}
+
+/* ANIMATIONS */
+.fade{opacity:0;transform:translateY(16px);animation:up .5s ease forwards}
+.fade:nth-child(1){animation-delay:.04s}
+.fade:nth-child(2){animation-delay:.10s}
+.fade:nth-child(3){animation-delay:.17s}
+.fade:nth-child(4){animation-delay:.24s}
+.fade:nth-child(5){animation-delay:.31s}
+.fade:nth-child(6){animation-delay:.38s}
+.fade:nth-child(7){animation-delay:.45s}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* FLAG */
+.flag{font-size:16px;line-height:1}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <svg viewBox="0 0 24 24" fill="#5865F2"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.001.022.01.043.028.057a19.9 19.9 0 0 0 5.993 3.03.077.077 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+    codetoroad
+  </div>
+  <div class="nav-right">
+    <div class="live-badge" id="livebadge"><div class="live-dot"></div>LIVE</div>
+    <div class="last-update" id="lastupdate">—</div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div id="loading"><div class="spin"></div>Loading profile...</div>
+  <div id="errbox"></div>
+  <div id="root" style="display:none"></div>
+</div>
+
+<script>
+const UID='1394983323624804362';
+const EPOCH=BigInt(1420070400000);
+const $=id=>document.getElementById(id);
+
+/* SVG ICONS */
+const I={
+  user:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+  id:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`,
+  clock:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+  globe:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+  monitor:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
+  phone:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
+  wifi:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`,
+  music:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+  star:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+  shield:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+  zap:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+  copy:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+  game:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="11" r="1"/><circle cx="17" cy="13" r="1"/><path d="M6 20H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg>`,
+  flag:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>`,
+  activity:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
+  info:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="8"/><line x1="12" y1="12" x2="12" y2="16"/></svg>`,
+  presence:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>`,
+};
+
+function snowDate(id){
+  return new Date(Number((BigInt(id)>>BigInt(22))+EPOCH));
+}
+function age(d){
+  const n=new Date();
+  let y=n.getFullYear()-d.getFullYear(),m=n.getMonth()-d.getMonth(),dd=n.getDate()-d.getDate();
+  if(dd<0){m--;dd+=30} if(m<0){y--;m+=12}
+  if(y>0)return y+'y '+m+'m';if(m>0)return m+'m '+dd+'d';return dd+'d';
+}
+function elapsed(ms){
+  const s=Math.floor(ms/1000),m=Math.floor(s/60),h=Math.floor(m/60);
+  return h>0?`${h}h ${m%60}m`:m>0?`${m}m ${s%60}s`:`${s}s`;
+}
+function stxt(s){return{online:'Online',idle:'Idle',dnd:'Do Not Disturb',offline:'Offline'}[s]||'Offline'}
+function scls(s){return{online:'g',idle:'y',dnd:'r',offline:''}[s]||''}
+function scardcls(s){return{online:'grn',idle:'yel',dnd:'red',offline:''}[s]||''}
+
+function row(icon,key,val,valcls='',mono=false){
+  return`<div class="irow">
+    <span class="irow-key">${I[icon]||''}${key}</span>
+    <span class="irow-val ${valcls}${mono?' mono':''}">${val}</span>
+  </div>`;
+}
+
+function render(d){
+  const u=d.discord_user;
+  const cs=d.client_status||{};
+  const acts=(d.activities||[]).filter(a=>a.type!==4);
+  const custom=(d.activities||[]).find(a=>a.type===4);
+  const created=snowDate(UID);
+  const sp=d.spotify;
+
+  // Avatar img
+  let avatarHTML='<span style="font-size:38px;font-weight:900;color:#fff">'+u.username.charAt(0).toUpperCase()+'</span>';
+  if(u.avatar){
+    const ext=u.avatar.startsWith('a_')?'gif':'webp';
+    avatarHTML=`<img src="https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${ext}?size=256" alt="" />`;
+  }
+
+  // banner color
+  let bannerStyle='';
+  if(u.banner_color) bannerStyle=`style="background:linear-gradient(135deg,${u.banner_color} 0%,#1a2060 50%,#080A0F 100%)"`;
+
+  // Status chips
+  let chipHTML=`<span class="chip ${scls(d.discord_status)}">
+    ${I.presence}<span>${stxt(d.discord_status)}</span>
+  </span>`;
+  if(u.premium_type) chipHTML+=`<span class="chip a">${I.star}<span>Nitro</span></span>`;
+  if(d.listening_to_spotify) chipHTML+=`<span class="chip sp">${I.music}<span>Spotify</span></span>`;
+
+  // Custom status
+  let csHTML='';
+  if(custom&&(custom.state||custom.emoji?.name)){
+    csHTML=`<div class="custom-status-row" style="display:flex">
+      <span style="font-size:18px">${custom.emoji?.name||''}</span>
+      <span>${custom.state||''}</span>
+    </div>`;
+  }
+
+  // Platforms
+  const platList=Object.entries(cs).map(([p,s])=>`${p.charAt(0).toUpperCase()+p.slice(1)}: ${stxt(s)}`).join(' · ')||'Offline';
+
+  // Nitro label
+  const nitroMap=['None','Nitro Classic','Nitro','Nitro Basic'];
+  const nitroTxt=u.premium_type?nitroMap[u.premium_type]||'Nitro':'None';
+
+  // Public flags breakdown
+  const flags=u.public_flags||0;
+  const flagList=[];
+  if(flags&(1<<0))flagList.push('Discord Staff');
+  if(flags&(1<<1))flagList.push('Partner');
+  if(flags&(1<<2))flagList.push('HypeSquad Events');
+  if(flags&(1<<3))flagList.push('Bug Hunter Lv1');
+  if(flags&(1<<6))flagList.push('HypeSquad Bravery');
+  if(flags&(1<<7))flagList.push('HypeSquad Brilliance');
+  if(flags&(1<<8))flagList.push('HypeSquad Balance');
+  if(flags&(1<<9))flagList.push('Early Supporter');
+  if(flags&(1<<14))flagList.push('Bug Hunter Lv2');
+  if(flags&(1<<17))flagList.push('Verified Bot Dev');
+  if(flags&(1<<22))flagList.push('Active Developer');
+  const flagTxt=flagList.length?flagList.join(', '):'None';
+
+  // Activity HTML
+  let actsHTML='<div class="no-act">No active activities right now.</div>';
+  if(acts.length){
+    actsHTML=acts.map(act=>{
+      let thumb='';
+      if(act.assets?.large_image){
+        const src=act.assets.large_image.startsWith('mp:external/')
+          ?'https://media.discordapp.net/external/'+act.assets.large_image.replace('mp:external/','')
+          :`https://cdn.discordapp.com/app-assets/${act.application_id}/${act.assets.large_image}.png`;
+        thumb=`<div class="act-thumb"><img src="${src}" alt="" onerror="this.parentNode.innerHTML='${act.name.charAt(0)}'"/></div>`;
+      } else {
+        thumb=`<div class="act-thumb">${act.name.charAt(0)}</div>`;
+      }
+      const detail=[act.details,act.state].filter(Boolean).join(' · ')||'';
+      const time=act.timestamps?.start?elapsed(Date.now()-act.timestamps.start)+' elapsed':'';
+      return`<div class="act-item">${thumb}
+        <div class="act-info">
+          <div class="act-name">${act.name}</div>
+          ${detail?`<div class="act-detail">${detail}</div>`:''}
+          ${act.assets?.large_text?`<div class="act-detail" style="color:var(--muted)">${act.assets.large_text}</div>`:''}
+        </div>
+        <div class="act-time">${time}</div>
+      </div>`;
+    }).join('');
+  }
+
+  // Spotify HTML
+  let spHTML='';
+  if(d.listening_to_spotify&&sp){
+    const prog=sp.timestamps?Math.min(100,((Date.now()-sp.timestamps.start)/(sp.timestamps.end-sp.timestamps.start))*100):0;
+    spHTML=`
+    <div class="sec-title fade">${I.music} Now Playing</div>
+    <div class="sp-card on fade">
+      <img class="sp-art" src="${sp.album_art_url||''}" alt=""/>
+      <div style="flex:1;min-width:0">
+        <div class="sp-label">${I.music} Spotify</div>
+        <div class="sp-track">${sp.song}</div>
+        <div class="sp-artist">by ${sp.artist} · ${sp.album}</div>
+        <div class="sp-bar-bg"><div class="sp-bar-fill" style="width:${prog}%"></div></div>
+      </div>
+    </div>`;
+  }
+
+  $('root').innerHTML=`
+  <!-- HERO -->
+  <div class="hero fade">
+    <div class="banner" ${bannerStyle}><div class="banner-stripes"></div></div>
+    <div class="profile-body">
+      <div class="avatar-ring">
+        <div class="avatar-inner">${avatarHTML}</div>
+        <div class="sdot ${d.discord_status||'offline'}" id="sdot"></div>
+      </div>
+      <div class="profile-top">
+        <div>
+          <div class="uname">${u.global_name||u.username}</div>
+          <div class="utag"><em>@</em>${u.username}</div>
+        </div>
+        <div class="chips">${chipHTML}</div>
+      </div>
+      ${csHTML}
+      <div class="bio-line">Developer · Roblox scripter · building things that move fast.</div>
+      <div class="uid-row" id="uidrow" title="Click to copy User ID">
+        ${I.copy}
+        <span style="font-size:11px;color:var(--muted)">USER ID</span>
+        <span>${UID}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERVIEW STATS -->
+  <div class="sec-title fade">${I.activity} Overview</div>
+  <div class="stats-row fade">
+    <div class="scard">
+      <div class="scard-icon blue">${I.clock}</div>
+      <div class="scard-label">Account Age</div>
+      <div class="scard-value acc">${age(created)}</div>
+      <div class="scard-sub">since ${created.toLocaleDateString('en-AU',{month:'short',year:'numeric'})}</div>
+    </div>
+    <div class="scard">
+      <div class="scard-icon ${d.discord_status==='online'?'green':d.discord_status==='idle'?'yellow':'red'}">${I.presence}</div>
+      <div class="scard-label">Status</div>
+      <div class="scard-value ${scardcls(d.discord_status)}">${stxt(d.discord_status)}</div>
+      <div class="scard-sub">${d.discord_status}</div>
+    </div>
+    <div class="scard">
+      <div class="scard-icon blue">${I.monitor}</div>
+      <div class="scard-label">Platform</div>
+      <div class="scard-value" style="font-size:14px;padding-top:4px">${Object.keys(cs).map(p=>p.charAt(0).toUpperCase()+p.slice(1)).join(' + ')||'Offline'}</div>
+      <div class="scard-sub">${Object.keys(cs).length} device${Object.keys(cs).length!==1?'s':''}</div>
+    </div>
+    <div class="scard">
+      <div class="scard-icon purple">${I.game}</div>
+      <div class="scard-label">Activities</div>
+      <div class="scard-value acc">${acts.length}</div>
+      <div class="scard-sub">running now</div>
+    </div>
+    <div class="scard">
+      <div class="scard-icon blue">${I.flag}</div>
+      <div class="scard-label">Country</div>
+      <div class="scard-value" style="font-size:18px;padding-top:4px">🇦🇺 AU</div>
+      <div class="scard-sub">Australia</div>
+    </div>
+  </div>
+
+  <!-- ACCOUNT + PRESENCE -->
+  <div class="sec-title fade">${I.user} Account & Presence</div>
+  <div class="two-col fade">
+    <div class="icard">
+      <div class="icard-title">${I.user} Account Info</div>
+      ${row('user','Username',u.username,'a')}
+      ${row('user','Display Name',u.global_name||'(none)')}
+      ${row('id','User ID',UID,'',true)}
+      ${row('id','Discriminator',u.discriminator==='0'?'Pomelo':('#'+u.discriminator))}
+      ${row('star','Nitro',nitroTxt,nitroTxt!=='None'?'a':'')}
+      ${row('shield','Public Flags',flags.toString(),'',true)}
+      ${row('info','Badges',flagTxt||'None')}
+      ${row('zap','Bot',u.bot?'Yes':'No',u.bot?'y':'')}
+    </div>
+    <div class="icard">
+      <div class="icard-title">${I.presence} Presence</div>
+      ${row('presence','Status',stxt(d.discord_status),scls(d.discord_status))}
+      ${row('monitor','Desktop',cs.desktop?stxt(cs.desktop):'Offline',cs.desktop?scls(cs.desktop):'')}
+      ${row('phone','Mobile',cs.mobile?stxt(cs.mobile):'Offline',cs.mobile?scls(cs.mobile):'')}
+      ${row('wifi','Web',cs.web?stxt(cs.web):'Offline',cs.web?scls(cs.web):'')}
+      ${row('music','Spotify',d.listening_to_spotify?'Listening':'No',d.listening_to_spotify?'g':'')}
+      ${row('info','Custom Status',custom?(custom.emoji?.name?custom.emoji.name+' ':'')+( custom.state||''):'None')}
+    </div>
+  </div>
+
+  <!-- ACCOUNT DETAILS -->
+  <div class="sec-title fade">${I.id} Account Details</div>
+  <div class="two-col fade">
+    <div class="icard">
+      <div class="icard-title">${I.clock} Timestamps</div>
+      ${row('clock','Created',created.toLocaleString('en-AU',{weekday:'short',month:'long',day:'numeric',year:'numeric'}),'g')}
+      ${row('clock','Age',age(created))}
+      ${row('clock','Created Time',created.toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'}))}
+      ${row('id','Snowflake',UID,'',true)}
+    </div>
+    <div class="icard">
+      <div class="icard-title">${I.globe} Profile</div>
+      ${row('globe','Country','🇦🇺 Australia')}
+      ${row('user','Avatar Hash',u.avatar||'Default','',true)}
+      ${row('star','Decoration',u.avatar_decoration_data?'Yes':'None')}
+      ${row('user','Banner Colour',u.banner_color||'None','',true)}
+      ${row('shield','Verified','Yes','g')}
+    </div>
+  </div>
+
+  <!-- SPOTIFY -->
+  ${spHTML}
+
+  <!-- ACTIVITIES -->
+  <div class="sec-title fade">${I.game} Current Activities</div>
+  <div class="fade">${actsHTML}</div>
+  `;
+
+  // UID copy
+  $('uidrow').onclick=()=>{
+    navigator.clipboard.writeText(UID);
+    $('uidrow').style.borderColor='var(--green)';
+    $('uidrow').style.color='var(--green)';
+    setTimeout(()=>{$('uidrow').style.borderColor='';$('uidrow').style.color='';},1400);
+  };
+}
+
+async function load(){
+  try{
+    const r=await fetch(`https://api.lanyard.rest/v1/users/${UID}`);
+    const j=await r.json();
+    if(!j.success)throw new Error(j.error?.message||'API error');
+    $('loading').style.display='none';
+    $('root').style.display='block';
+    $('livebadge').classList.add('show');
+    $('lastupdate').textContent='Updated '+new Date().toLocaleTimeString();
+    render(j.data);
+  }catch(e){
+    $('loading').style.display='none';
+    $('errbox').style.display='block';
+    $('errbox').textContent='Failed to load profile data. Check your connection and try refreshing. ('+e.message+')';
+    console.error(e);
+  }
+}
+
+load();
+setInterval(load,30000);
+</script>
+</body>
+</html>
